@@ -391,7 +391,7 @@ def _climb_label(index: int, climb: Climb) -> str:
 
 async def mark_climbs_as_intervals(
     activity_id: Annotated[str, "Activity ID (outdoor ride/run with elevation data)"],
-    min_gain_m: Annotated[float, "Minimum net elevation gain for a climb, metres"] = 18.0,
+    min_gain_m: Annotated[float, "Minimum net elevation gain for a climb, metres"] = 40.0,
     min_length_m: Annotated[float, "Minimum climb length, metres"] = 250.0,
     min_grade_pct: Annotated[float, "Minimum average grade, percent"] = 1.4,
     merge_fall_m: Annotated[
@@ -415,7 +415,8 @@ async def mark_climbs_as_intervals(
 
     Args:
         activity_id: The outdoor activity to tag.
-        min_gain_m: Minimum net elevation gain for a segment to count (default 18).
+        min_gain_m: Minimum net elevation gain for a segment to count (default 40 -
+            anything smaller is a roller, not a climb worth analysing).
         min_length_m: Minimum horizontal length (default 250).
         min_grade_pct: Minimum average grade (default 1.4 - low enough to catch
             2.0-2.3% drags, high enough to leave true flatland out).

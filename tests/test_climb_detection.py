@@ -43,7 +43,7 @@ class TestDetectClimbs:
 
     def test_ignores_a_climb_below_thresholds(self):
         # 1200 m gaining only 15 m -> 1.25% grade and 15 m gain, under both the
-        # grade (1.4%) and gain (18 m) thresholds.
+        # grade (1.4%) and gain (40 m) thresholds.
         distance, altitude, time = _profile([(0.0, 300), (15.0, 1200), (0.0, 300)])
         assert detect_climbs(distance=distance, altitude=altitude, time=time) == []
 

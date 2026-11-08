@@ -204,7 +204,7 @@ def detect_climbs(
     altitude: Sequence[Number | None],
     time: Sequence[Number | None],
     moving: Sequence[bool | None] | None = None,
-    min_gain_m: float = 18.0,
+    min_gain_m: float = 40.0,
     min_length_m: float = 250.0,
     min_grade_pct: float = 1.4,
     reversal_m: float = 5.0,
