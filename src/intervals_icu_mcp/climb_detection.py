@@ -21,7 +21,7 @@ It works purely on the ``distance`` / ``altitude`` / ``time`` streams:
    ``distance`` / ``time``.
 6. Keep the merged segments that clear the gain / length / grade thresholds.
 
-Default thresholds: 18 m gain, 250 m length, 1.4 % grade - low enough to catch
+Default thresholds: 40 m gain, 250 m length, 1.4 % grade - low enough to catch
 the 2.0-2.3 % drags while still leaving true flatland out. The merge step
 bridges counter-climbs of up to 13 m over up to 450 m so a real climb is not
 fragmented by a short false flat.
