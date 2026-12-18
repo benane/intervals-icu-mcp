@@ -10,7 +10,7 @@ A Model Context Protocol (MCP) server for Intervals.icu integration. Access your
 
 This MCP server provides 53 tools to interact with your Intervals.icu account, organized into 9 categories:
 
-- Activities (10 tools) - Query, search, update, delete, and download activities
+- Activities (10 tools) - Query, search, update, delete, and download activities (incl. strength workouts imported from Hevy)
 - Activity Analysis (11 tools) - Streams, intervals, best efforts, histograms, plus writing intervals and auto-tagging climbs
 - Athlete (3 tools) - Access profile, fitness metrics, training load, and list accessible athletes
 - Wellness (3 tools) - Track and update recovery, HRV, sleep, and health metrics
@@ -172,6 +172,7 @@ Use built-in prompt templates for common queries (available via prompt suggestio
 ```
 "Show me my activities from the last 30 days"
 "Get details for my last long run"
+"Which exercises, sets and weights did I do in my last Hevy workout?"
 "Find all my threshold workouts"
 "Update the name of my last activity"
 "Delete that duplicate activity"
@@ -257,8 +258,8 @@ _Note: The athlete profile resource (`intervals-icu://athlete/profile`) automati
 
 | Tool                     | Description                                       |
 | ------------------------ | ------------------------------------------------- |
-| `get-recent-activities`  | List recent activities with summary metrics (paginated, optional `before_date` filter) |
-| `get-activity-details`   | Get comprehensive details for a specific activity |
+| `get-recent-activities`  | List recent activities with summary metrics and data source (paginated, optional `before_date` filter) |
+| `get-activity-details`   | Get comprehensive details for a specific activity, incl. exercises/sets/weights for strength workouts (e.g. Hevy) |
 | `search-activities`      | Search activities by name or tag                  |
 | `search-activities-full` | Search activities with full details               |
 | `get-activities-around`  | Get activities before and after a specific one    |

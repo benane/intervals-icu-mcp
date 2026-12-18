@@ -63,6 +63,47 @@ class AthleteProfile(BaseModel):
 # ==================== Activity Models ====================
 
 
+class StrengthSet(BaseModel):
+    """A set in a strength exercise."""
+
+    type: str | None = None
+    reps: int | None = None
+    reps_max: int | None = None
+    seconds: int | None = None
+    meters: float | None = None
+    kg: float | None = None
+    rpe: float | None = None
+    start_at: int | None = None
+    done_at: int | None = None
+    rest_end_at: int | None = None
+
+
+class StrengthExercise(BaseModel):
+    """An exercise in a strength activity."""
+
+    id: str | None = None
+    external_id: str | None = None
+    name: str | None = None
+    measure: str | None = None
+    category: str | None = None
+    muscles: list[str] = Field(default_factory=list[str])
+    secondary: list[str] = Field(default_factory=list[str])
+    per_side: bool | None = None
+    superset: str | None = None
+    rest: int | None = None
+    note: str | None = None
+    sets: list[StrengthSet] = Field(default_factory=list[StrengthSet])
+    implements: int | None = None
+
+
+class Strength(BaseModel):
+    """Strength workout data attached to an activity."""
+
+    source: str | None = None
+    external_id: str | None = None
+    exercises: list[StrengthExercise] = Field(default_factory=list[StrengthExercise])
+
+
 class ActivitySummary(BaseModel):
     """Summary representation of an activity (for lists)."""
 
@@ -81,6 +122,7 @@ class ActivitySummary(BaseModel):
     average_cadence: float | None = None
     icu_training_load: int | None = None
     icu_intensity: float | None = None
+    source: str | None = None
 
 
 class Activity(ActivitySummary):
@@ -109,6 +151,12 @@ class Activity(ActivitySummary):
     trainer: bool | None = None
     indoor: bool | None = None
     analyzed: str | None = None
+    kg_lifted: float | None = None
+    strength_only: bool | None = Field(
+        None,
+        validation_alias=AliasChoices("strengthOnly", "strength_only"),
+    )
+    strength: Strength | None = None
 
 
 class ActivitySearchResult(BaseModel):

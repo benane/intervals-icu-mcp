@@ -169,6 +169,14 @@ async def tool_name(
 3. `ConfigMiddleware` loads and validates on every tool call
 4. `ICUClient` uses Basic Auth with username "API_KEY"
 
+### Strength Workouts (Hevy)
+
+- Activities imported from Hevy have `source: "HEVY"` and type `WeightTraining`.
+- `GET /activity/{id}` returns `strengthOnly`, `kg_lifted` and a `strength` object
+  (`exercises[]` → `sets[]` with reps/kg/seconds/rpe), modelled as `Strength`,
+  `StrengthExercise`, `StrengthSet` in `models.py` and exposed by `get_activity_details`.
+- Hevy imports carry no HR stream and no training load.
+
 ### Error Handling
 
 - `ICUAPIError` for API errors (401, 404, 429, etc.)
@@ -239,7 +247,7 @@ async def tool_name(
 
 - `.env` - Local credentials (not in git)
 - `.env.example` - Template for credentials
-- `openapi-spec.json` - Intervals.icu API specification
+- `openapi-spec.json` - Intervals.icu API specification (refresh from `https://intervals.icu/api/v1/docs`)
 - `uv.lock` - Locked dependencies (commit this)
 - `.github/workflows/test.yml` - CI tests
 - `.github/workflows/release.yml` - Docker release automation

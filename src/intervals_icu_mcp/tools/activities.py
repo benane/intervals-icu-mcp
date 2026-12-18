@@ -103,6 +103,8 @@ async def get_recent_activities(
                 "start_date": activity.start_date_local,
                 "type": activity.type,
             }
+            if activity.source:
+                activity_item["source"] = activity.source
 
             if activity.distance:
                 activity_item["distance_meters"] = activity.distance
@@ -149,7 +151,7 @@ async def get_activity_details(
     """Get detailed information for a specific activity.
 
     Returns comprehensive activity details including all metrics, weather,
-    and performance data.
+    performance data, and strength workout exercises when available.
 
     Args:
         activity_id: The unique ID of the activity
@@ -170,6 +172,14 @@ async def get_activity_details(
                 "type": activity.type,
                 "start_date": activity.start_date_local,
             }
+            if activity.source:
+                activity_data["source"] = activity.source
+            if activity.strength_only is not None:
+                activity_data["strength_only"] = activity.strength_only
+            if activity.kg_lifted is not None:
+                activity_data["kg_lifted"] = activity.kg_lifted
+            if activity.strength:
+                activity_data["strength"] = activity.strength.model_dump(exclude_none=True)
 
             if activity.description:
                 activity_data["description"] = activity.description
